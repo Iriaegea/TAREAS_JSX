@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 
-export default function ListaTarefas({arrayTareas}){
+export default function ListaTarefas({arrayTareas, setArrayTareas}){
     return (
         <>
            <div className="input-group mb-3">
@@ -16,9 +16,18 @@ export default function ListaTarefas({arrayTareas}){
             <ul>
                 {arrayTareas.length === 0 ?
                 "Non hai tarefas gardadas" : 
-                arrayTareas.map((t) => <li>
-                t 
-               </li>)}
+                arrayTareas.map((t, index) => (
+                    <li key={index}>{t} 
+                    <button type="button" onClick={()=> setArrayTareas([...arrayTareas.slice(0, index), ...arrayTareas.slice(index +1)] )}>
+                    Borrar
+                    </button>
+                    </li>
+                )
+                
+               
+                
+                
+                )}
               
             </ul>
         </>

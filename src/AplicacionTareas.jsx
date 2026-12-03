@@ -16,8 +16,8 @@ export default function AplicacionTareas(){
         <Cabeceira></Cabeceira>
         <div>AÑADIR TAREA</div>
         <div>Nombre de la tarea</div>
-        <Formulario arrayTareas={arrayTareas} texto={setTexto}></Formulario> 
-        <ListaTarefas arrayTareas={arrayTareas}></ListaTarefas>
+        <Formulario arrayTareas = {arrayTareas} setArrayTareas={setArrayTareas} texto= {texto} setTexto={setTexto}></Formulario> 
+        <ListaTarefas arrayTareas={arrayTareas} setArrayTareas={setArrayTareas}></ListaTarefas>
         </>
         
         
