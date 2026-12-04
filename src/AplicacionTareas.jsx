@@ -6,10 +6,23 @@ import ListaTarefas from "./ListaTarefas";
 
 
 
-
+// Array().fill(null)
 export default function AplicacionTareas(){
     const [texto, setTexto] = useState("")
-    const [arrayTareas, setArrayTareas] = useState(Array().fill(null))
+    const [arrayTareas, setArrayTareas] = useState([
+        {
+            nombre: "tarea1",
+            estado: true
+        },
+        {
+            nombre: "tarea2",
+            estado: false
+        }
+    ])
+
+    
+   
+
 
     return (
         <>
@@ -17,7 +30,7 @@ export default function AplicacionTareas(){
         <div>AÑADIR TAREA</div>
         <div>Nombre de la tarea</div>
         <Formulario arrayTareas = {arrayTareas} setArrayTareas={setArrayTareas} texto= {texto} setTexto={setTexto}></Formulario> 
-        <ListaTarefas arrayTareas={arrayTareas} setArrayTareas={setArrayTareas}></ListaTarefas>
+        <ListaTarefas arrayTareas={arrayTareas} setArrayTareas={setArrayTareas}  ></ListaTarefas>
         </>
         
         
