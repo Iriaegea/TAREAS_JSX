@@ -1,10 +1,21 @@
 import { useState } from "react";
 
 
-export default function ListaTarefas({arrayTareas, onCambiarEstado}){
+export default function ListaTarefas({arrayTareas, onCambiarEstado, onEliminarTarea, onFiltrar}){
 
     function handleClick(t){
         onCambiarEstado(t)        
+    }
+
+
+    function handleClickBorrar( index){
+        onEliminarTarea( index)
+    }
+
+
+    function handleClickFiltrar(estadoBuscado){
+        onFiltrar(estadoBuscado)
+  
     }
     
 
@@ -14,8 +25,9 @@ export default function ListaTarefas({arrayTareas, onCambiarEstado}){
            <div className="input-group mb-3">
             <label className="input-group-text" htmlFor="inputGroupSelect01">Ordenar por</label>
             <select className="form-control" id="inputGroupSelect01">
-                <select >Sin hacer</select>
-                <option value="1">Hechas</option>
+                <select >Filtrar</select>
+                <option onSelect={() =>handleClickFiltrar(true)} value="1">Hechas</option>
+                <option onSelect={()=>handleClickFiltrar(false)} value="2">Sin hacer</option>
             </select>
             </div>
 
@@ -24,14 +36,15 @@ export default function ListaTarefas({arrayTareas, onCambiarEstado}){
                 {arrayTareas.length === 0 ? 
                     "Non hay tarefas"
                 :
-                [...arrayTareas].map((t, index) => (
-                     <li key={index} className="list-group-item">
+                arrayTareas.map((t, index) => (
+                     <li key={t.id} className="list-group-item">
                         <div className="form-field">
-                            {t.estado && <input key={index} onChange={() => handleClick(t)} type="checkbox" value="" id="firstCheckboxStretched"  className="check" checked/>}
-                            {!t.estado && <input key={index} onChange={() => handleClick(t)} type="checkbox" value="" id= "checkDisabled" className="check"/>}
+                           <input key={t.id} onChange={() => handleClick(t)} type="checkbox" value="" id={`box${t.id}`}  className="check" checked={t.estado}/>
+                            
                         
-                        <label className="stretched-link" htmlFor="firstCheckboxStretched">{t.nombre}</label>
+                        <label className="stretched-link" htmlFor={`box${t.id}`}>{t.nombre}</label>
                         </div>
+                        <button key={t.id} type="button" className="btn" onClick={() => handleClickBorrar(t.id)}>ELIMINAR</button>
                     </li>
                     )  
                 )

@@ -6,24 +6,15 @@ import ListaTarefas from "./ListaTarefas";
 
 
 
-// Array().fill(null)
 export default function AplicacionTareas(){
     const [texto, setTexto] = useState("")
-    const [arrayTareas, setArrayTareas] = useState([
-        {
-            nombre: "tarea1",
-            estado: true
-        },
-        {
-            nombre: "tarea2",
-            estado: false
-        }
-    ])
+    const [arrayTareas, setArrayTareas] = useState(Array().fill(null))
+    
 
     function cambiarEstado(tarea){
-
+        console.log(tarea)
         const nuevoArray = arrayTareas.map((t) => {
-            if(t.nombre == tarea.nombre){
+            if(t.id == tarea.id){
                 return {...t, estado: !t.estado}
             }
             return t
@@ -33,26 +24,34 @@ export default function AplicacionTareas(){
         );
 
         setArrayTareas(nuevoArray)
-        /*
-        const nuevoArray = [...arrayTareas]
-
-        nuevoArray.map((tar) => {
-    
-          if (tar.nombre === tarea.nombre) {
-            tar.estado = !tarea.estado
-           }
-          
-        }
-        )
-        setArrayTareas(nuevoArray)
-        */
+        console.log(nuevoArray)
 
     }
 
     function anhadirTarea(texto){
         if (texto.trim().length > 0  ){
-                setArrayTareas([...arrayTareas, {nombre: texto, estado: false}])
+                setArrayTareas([...arrayTareas, {id: arrayTareas.length+1 ,nombre: texto, estado: false}])
+                
             }  
+        
+    }
+
+    function eliminarTarea(id){
+       
+        const copiaTareas = arrayTareas.filter((t) => t.id !== id)
+        console.log(copiaTareas)
+
+        setArrayTareas(copiaTareas) 
+         
+         
+    }
+
+
+    function ordenarTareas(estadoBuscado){
+
+        const copiaTareas = arrayTareas.sort((t1, t2) => t1.estado - t2.estado)
+        setArrayTareas(copiaTareas)
+
     }
 
     
@@ -65,7 +64,7 @@ export default function AplicacionTareas(){
         <div>AÑADIR TAREA</div>
         <div>Nombre de la tarea</div>
         <Formulario arrayTareas = {arrayTareas} onAnhadirTarea={anhadirTarea} texto= {texto} setTexto={setTexto}></Formulario> 
-        <ListaTarefas arrayTareas={arrayTareas} onCambiarEstado={cambiarEstado}  ></ListaTarefas>
+        <ListaTarefas arrayTareas={arrayTareas} onCambiarEstado={cambiarEstado}  onEliminarTarea={eliminarTarea} onFiltrar={ ordenarTareas}></ListaTarefas>
         </>
         
         
