@@ -47,12 +47,18 @@ export default function AplicacionTareas(){
     }
 
 
-    function ordenarTareas(estadoBuscado){
+   
+    function ordenarTareas(orden) {
+        const copiaTareas = [...arrayTareas];
 
-        const copiaTareas = arrayTareas.sort((t1, t2) => t1.estado - t2.estado)
-        setArrayTareas(copiaTareas)
+        if (!orden) {
+            copiaTareas.sort((t1, t2) => Number(t1.estado) - Number(t2.estado));
+        } else {
+            copiaTareas.sort((t1, t2) => Number(t2.estado) - Number(t1.estado));
+        }
 
-    }
+        setArrayTareas(copiaTareas);
+}
 
     
    

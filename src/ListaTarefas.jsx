@@ -13,8 +13,10 @@ export default function ListaTarefas({arrayTareas, onCambiarEstado, onEliminarTa
     }
 
 
-    function handleClickFiltrar(estadoBuscado){
-        onFiltrar(estadoBuscado)
+    function handleClickFiltrar(evento){
+        const hechasAntes = evento.target.value === "1"
+        onFiltrar(hechasAntes)
+
   
     }
     
@@ -24,10 +26,9 @@ export default function ListaTarefas({arrayTareas, onCambiarEstado, onEliminarTa
         <>
            <div className="input-group mb-3">
             <label className="input-group-text" htmlFor="inputGroupSelect01">Ordenar por</label>
-            <select className="form-control" id="inputGroupSelect01">
-                <select >Filtrar</select>
-                <option onSelect={() =>handleClickFiltrar(true)} value="1">Hechas</option>
-                <option onSelect={()=>handleClickFiltrar(false)} value="2">Sin hacer</option>
+            <select className="form-control" id="inputGroupSelect01" onChange={(evento) =>handleClickFiltrar(evento)}>
+                <option  value="1">Hechas</option>
+                <option  value="2">Sin hacer</option>
             </select>
             </div>
 
