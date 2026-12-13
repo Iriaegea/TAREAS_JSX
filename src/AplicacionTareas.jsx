@@ -9,7 +9,7 @@ import ListaTarefas from "./ListaTarefas";
 export default function AplicacionTareas(){
     const [texto, setTexto] = useState("")
     const [arrayTareas, setArrayTareas] = useState(Array().fill(null))
-    
+    const [idSiguiente, setId]=useState(1)
 
     function cambiarEstado(tarea){
         console.log(tarea)
@@ -30,7 +30,8 @@ export default function AplicacionTareas(){
 
     function anhadirTarea(texto){
         if (texto.trim().length > 0  ){
-                setArrayTareas([...arrayTareas, {id: arrayTareas.length+1 ,nombre: texto, estado: false}])
+                setArrayTareas([...arrayTareas, {id: idSiguiente ,nombre: texto, estado: false}])
+                setId(idSiguiente+1)
                 
             }  
         
