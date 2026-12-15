@@ -61,6 +61,12 @@ export default function AplicacionTareas(){
         setArrayTareas(copiaTareas);
 }
 
+
+function editarTarea(){
+    
+}
+
+
     
    
 
@@ -71,7 +77,7 @@ export default function AplicacionTareas(){
         <div>AÑADIR TAREA</div>
         <div>Nombre de la tarea</div>
         <Formulario arrayTareas = {arrayTareas} onAnhadirTarea={anhadirTarea} texto= {texto} setTexto={setTexto}></Formulario> 
-        <ListaTarefas arrayTareas={arrayTareas} onCambiarEstado={cambiarEstado}  onEliminarTarea={eliminarTarea} onFiltrar={ ordenarTareas}></ListaTarefas>
+        <ListaTarefas arrayTareas={arrayTareas} onCambiarEstado={cambiarEstado}  onEliminarTarea={eliminarTarea} onFiltrar={ ordenarTareas} onEditar={editarTarea} ></ListaTarefas>
         </>
         
         

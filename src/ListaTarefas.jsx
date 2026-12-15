@@ -1,7 +1,8 @@
 import { useState } from "react";
+import CambiarNombre from "./CambiarNombre";
 
 
-export default function ListaTarefas({arrayTareas, onCambiarEstado, onEliminarTarea, onFiltrar}){
+export default function ListaTarefas({arrayTareas, onCambiarEstado, onEliminarTarea, onFiltrar, onEditar}){
 
     function handleClick(t){
         onCambiarEstado(t)        
@@ -19,6 +20,13 @@ export default function ListaTarefas({arrayTareas, onCambiarEstado, onEliminarTa
 
   
     }
+
+    function handleClickEditar(id_tarea){
+        onEditar(id_tarea)
+
+    }
+
+    
     
 
 
@@ -46,6 +54,9 @@ export default function ListaTarefas({arrayTareas, onCambiarEstado, onEliminarTa
                         <label className="stretched-link" htmlFor={`box${t.id}`}>{t.nombre}</label>
                         </div>
                         <button key={t.id} type="button" className="btn" onClick={() => handleClickBorrar(t.id)}>ELIMINAR</button>
+                        <button key={t.id} type="button" className="btn" onClick={() => handleClickEditar(t.id)}>EDITAR</button>
+
+
                     </li>
                     )  
                 )
